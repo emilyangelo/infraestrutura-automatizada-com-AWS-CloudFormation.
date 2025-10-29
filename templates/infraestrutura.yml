@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Template simples para criar recursos básicos na AWS com CloudFormation.
+
+Resources:
+  MyS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "meu-bucket-exemplo-${AWS::AccountId}"
+
+  MyIAMUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: "UsuarioExemplo"
+
+Outputs:
+  BucketName:
+    Description: Nome do bucket S3 criado
+    Value: !Ref MyS3Bucket
+  IAMUser:
+    Description: Nome do usuário IAM criado
+    Value: !Ref MyIAMUser
